@@ -226,3 +226,16 @@ drift.globalTimeScale(); // 0.2
 ```
 
 Standalone functions are also exported: `pauseAll`, `resumeAll`, `isPaused`, `setGlobalTimeScale`, `globalTimeScale`.
+
+### `delayedCall(delayMs, callback)`
+
+Call `callback` once after `delayMs`, on the shared engine clock. Unlike `setTimeout`, the delay respects `pauseAll()` (the clock freezes while paused), hidden tabs, and `setGlobalTimeScale()` (slow motion stretches the delay). Returns `{ cancel, restart, fired }`.
+
+```ts
+const call = delayedCall(800, () => setToast("Saved"));
+call.cancel(); // never fires
+call.restart(400); // fires 400ms from now
+call.fired; // true once the callback ran
+```
+
+Without `requestAnimationFrame` (SSR) it falls back to `setTimeout`; the fallback does not respect pause or time scale.

@@ -12,6 +12,7 @@ export {
   type AnimateOptions,
   type AnimationControls,
 } from "./animate.js";
+export { delayedCall, type DelayedCall } from "./delayedcall.js";
 export {
   killTweensOf,
   type OverwriteMode,

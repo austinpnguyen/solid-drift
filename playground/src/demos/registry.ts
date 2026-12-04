@@ -6,6 +6,7 @@ import { SequenceDemo } from "./core/sequence";
 import { OverwriteDemo } from "./core/overwrite";
 import { TweenDemo } from "./core/tween";
 import { AnimateDemo } from "./core/animate";
+import { DelayedCallDemo } from "./core/delayed-call";
 import { StaggerDemo } from "./core/stagger";
 import { DriftDemo } from "./core/drift";
 import { ScrollProgressDemo } from "./scroll/scroll-progress";
@@ -131,6 +132,12 @@ export const families: DemoFamily[] = [
         "animate",
         "Imperative one-shot animation with per-frame updates and a finished promise.",
         AnimateDemo,
+      ),
+      entry(
+        "delayedCall",
+        "Delayed call",
+        "A one-shot callback on the shared engine clock, pausable with pauseAll().",
+        DelayedCallDemo,
       ),
       entry(
         "createStagger",

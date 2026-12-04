@@ -20,7 +20,7 @@ Signal-native: primitives return signals you bind with `style={{ transform: x() 
 
 ### Core
 
-`createSpring`, `createTween`, `animate`, `drift`, `springPresets`, `createStagger`, `createTimeline`, `createSequence`, `createQuickSetter`, `createQuickTo`, `killTweensOf`
+`createSpring`, `createTween`, `animate`, `drift`, `springPresets`, `createStagger`, `createTimeline`, `createSequence`, `createQuickSetter`, `createQuickTo`, `killTweensOf`, `delayedCall`
 
 ### Scroll
 

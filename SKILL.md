@@ -29,6 +29,7 @@ One line per primitive. Full docs with examples live in `README.md`.
 - `createSpring(source, options?)` - spring-physics signal.
 - `createTween(source, options?)` - eased tween signal.
 - `animate(from, to, options?)` - imperative animation, returns `{ stop, finished }`.
+- `delayedCall(delayMs, callback)` - one-shot call on the shared engine clock: respects `pauseAll()` and `setGlobalTimeScale()`. Returns `{ cancel, restart, fired }`.
 - `drift` - directive applying a spring/tween to an element.
 - `springPresets` - `gentle`, `default`, `snappy`, `wobbly`, `molasses`.
 - `createStagger(count, delayMs, opts?)` - stagger delays with `from` (first/last/center/index), `grid`, `axis`, `ease`.
