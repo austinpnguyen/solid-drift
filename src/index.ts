@@ -640,6 +640,7 @@ export {
   lerp,
   damp,
   random,
+  interpolate,
 } from "./math.js";
 export {
   createScrollPin,

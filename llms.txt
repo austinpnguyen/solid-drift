@@ -68,7 +68,7 @@ Signal-native: primitives return signals you bind with `style={{ transform: x() 
 
 ### Utilities
 
-`createPrefersReducedMotion`, `createLowPowerMode`, `clamp`, `mapRange`, `snap`, `snapTo`, `wrap`, `lerp`, `damp`, `random`
+`createPrefersReducedMotion`, `createLowPowerMode`, `clamp`, `mapRange`, `snap`, `snapTo`, `wrap`, `lerp`, `damp`, `random`, `interpolate`
 
 ### Easings
 

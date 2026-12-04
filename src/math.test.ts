@@ -8,6 +8,7 @@ import {
   lerp,
   damp,
   random,
+  interpolate,
 } from "./math.js";
 
 describe("math utils", () => {
@@ -75,5 +76,47 @@ describe("math utils", () => {
       expect(v).toBeGreaterThanOrEqual(0);
       expect(v).toBeLessThan(10);
     }
+  });
+
+  it("interpolate lerps numbers and extrapolates", () => {
+    expect(interpolate(0, 100, 0.25)).toBe(25);
+    expect(interpolate(0, 100, 0)).toBe(0);
+    expect(interpolate(0, 100, 1)).toBe(100);
+    expect(interpolate(0, 100, 1.5)).toBe(150);
+    expect(interpolate(100, 0, 0.5)).toBe(50);
+  });
+
+  it("interpolate walks number arrays piecewise", () => {
+    expect(interpolate([0, 10, 100], 0)).toBe(0);
+    expect(interpolate([0, 10, 100], 0.25)).toBe(5);
+    expect(interpolate([0, 10, 100], 0.5)).toBe(10);
+    expect(interpolate([0, 10, 100], 0.75)).toBe(55);
+    expect(interpolate([0, 10, 100], 1)).toBe(100);
+  });
+
+  it("interpolate throws for short arrays", () => {
+    expect(() => interpolate([5], 0.5)).toThrow("at least two values");
+  });
+
+  it("interpolate lerps unit strings with matching units", () => {
+    expect(interpolate("0px", "100px", 0.5)).toBe("50px");
+    expect(interpolate("10%", "20%", 0.5)).toBe("15%");
+    expect(interpolate("0", "100", 0.25)).toBe("25");
+    expect(interpolate("0em", "2em", 0.5)).toBe("1em");
+  });
+
+  it("interpolate throws on mismatched units", () => {
+    expect(() => interpolate("0px", "100%", 0.5)).toThrow("cannot interpolate");
+    expect(() => interpolate("foo", "bar", 0.5)).toThrow("cannot interpolate");
+  });
+
+  it("interpolate lerps colors in linear light", () => {
+    expect(interpolate("#000000", "#ffffff", 0.5)).toBe("#bcbcbc");
+    expect(interpolate("#ff0000", "#0000ff", 0)).toBe("#ff0000");
+    expect(interpolate("#ff0000", "#0000ff", 1)).toBe("#0000ff");
+    expect(interpolate("rgb(0, 0, 0)", "rgb(255, 255, 255)", 0.5)).toBe(
+      "rgb(188, 188, 188)",
+    );
+    expect(interpolate("red", "blue", 0.5)).toBe("#bc00bc");
   });
 });

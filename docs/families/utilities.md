@@ -278,7 +278,7 @@ const duration = () => (reduced() ? 0 : 400);
 Pure functions for everyday animation math. No DOM, no state, SSR-safe.
 
 ```ts
-import { clamp, mapRange, snap, snapTo, wrap, lerp, damp, random } from "solid-drift";
+import { clamp, mapRange, snap, snapTo, wrap, lerp, damp, random, interpolate } from "solid-drift";
 
 clamp(0, 100, 150);                    // 100
 mapRange(0, 1, 0, 500, 0.5);            // 250 (scroll progress to px)
@@ -288,6 +288,10 @@ wrap(0, 3, 4);                         // 1 (carousel index)
 lerp(0, 100, 0.25);                    // 25
 damp(current, target, 12, dt);         // frame-rate independent glide
 random(5, 10);                         // [5, 10)
+interpolate(0, 100, 0.25);             // 25
+interpolate([0, 10, 100], 0.75);       // 55 (piecewise across stops)
+interpolate("0px", "100px", 0.5);      // "50px"
+interpolate("#000000", "#ffffff", 0.5);// "#bcbcbc" (linear light)
 ```
 
 `damp` uses `lerp(current, target, 1 - exp(-lambda * dt))`: higher lambda is snappier, and the result does not depend on frame rate. It powers `createQuickTo` and is the recommended formula for custom smooth-follow effects.

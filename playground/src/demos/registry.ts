@@ -55,6 +55,7 @@ import { CopyDemo } from "./utilities/copy";
 import { CountdownDemo } from "./utilities/countdown";
 import { HapticDemo } from "./utilities/haptic";
 import { MediaQueryDemo } from "./utilities/media-query";
+import { InterpolateDemo } from "./utilities/interpolate";
 
 /* Demo registry. Adding a new demo is two steps:
    1. Write the component in src/demos/<family>/<demo>.tsx using DemoShell
@@ -416,6 +417,12 @@ export const families: DemoFamily[] = [
         "Media query",
         "Boolean signals that track CSS media queries and update live.",
         MediaQueryDemo,
+      ),
+      entry(
+        "interpolate",
+        "Interpolate",
+        "Blend between two values at any progress: numbers, arrays, units, colors.",
+        InterpolateDemo,
       ),
     ],
   },
